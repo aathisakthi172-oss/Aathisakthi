@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoRecycle Connect</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body{
+    background:#f4fff4;
+}
+header{
+    background:#1b8f3d;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+.hero{
+    text-align:center;
+    padding:40px;
+}
+.hero h1{
+    color:#1b8f3d;
+    font-size:40px;
+}
+.hero p{
+    margin:15px;
+    font-size:18px;
+}
+.btn{
+    display:inline-block;
+    margin:10px;
+    padding:12px 25px;
+    background:#1b8f3d;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+}
+.section{
+    padding:30px;
+}
+.card{
+    background:white;
+    margin:15px 0;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    background:#1b8f3d;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+footer{
+    background:#1b8f3d;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌱 EcoRecycle Connect</h1>
+<p>Recycle Electronics • Earn Eco Points • Protect Nature</p>
+</header>
+
+<div class="hero">
+<h1>Turn E-Waste into Rewards</h1>
+<p>Recycle your old electronics and earn Eco Points every time.</p>
+<a href="#recycle" class="btn">Recycle Now</a>
+<a href="#shop" class="btn">Find Nearby Shop</a>
+</div>
+
+<div class="section">
+
+<div class="card" id="recycle">
+<h2>♻️ Recycle an Item</h2>
+
+<select id="item">
+<option>Mobile Phone</option>
+<option>Laptop</option>
+<option>Battery</option>
+<option>Charger</option>
+<option>TV</option>
+</select>
+
+<button onclick="earnPoints()">Submit</button>
+
+<h3 id="points"></h3>
+</div>
+
+<div class="card" id="shop">
+<h2>📍 Find Nearby Shop</h2>
+<p>Click below to detect your location.</p>
+
+<button onclick="findLocation()">Detect My Location</button>
+
+<p id="location"></p>
+
+</div>
+
+<div class="card">
+<h2>🏆 Eco Rewards</h2>
+<ul>
+<li>100 Points = Bronze Badge</li>
+<li>500 Points = ₹100 Coupon</li>
+<li>1000 Points = Free Tree Plantation</li>
+<li>2000 Points = Eco Gift Hamper</li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+Made with ❤️ for a Cleaner Planet
+</footer>
+
+<script>
+
+function earnPoints(){
+
+let item=document.getElementById("item").value;
+let point=0;
+
+if(item=="Mobile Phone") point=100;
+if(item=="Laptop") point=200;
+if(item=="Battery") point=50;
+if(item=="Charger") point=20;
+if(item=="TV") point=150;
+
+document.getElementById("points").innerHTML=
+"✅ Thank you! You earned <b>"+point+" Eco Points</b> for recycling a "+item+".";
+}
+
+function findLocation(){
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+document.getElementById("location").innerHTML=
+"Latitude: "+position.coords.latitude+
+"<br>Longitude: "+position.coords.longitude+
+"<br><br>🔍 Here you can connect this location to Google Maps and show nearby e-waste recycling shops.";
+
+});
+
+}else{
+
+document.getElementById("location").innerHTML="Geolocation not supported.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
